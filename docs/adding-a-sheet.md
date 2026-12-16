@@ -27,6 +27,7 @@ A sheet holds **scoring categories and arithmetic only**. For a commercial game 
     turns: false,                 // true = the column being entered is marked as "whose turn"
     fields: [                     // what is entered for each player each round. May be (game) => [...]
       { key: "pts", label: "Points", type: "num", max: 999, neg: false, quick: [-5, -1, 1, 5] },
+      // add optional: true to a num field that may stay empty (the round still counts as complete without it)
       // { key: "done", label: "Phase done", type: "check" },
       // { key: "how", label: "Went out", type: "seg", choices: [["", "No"], ["out", "Out"]] },
     ],
@@ -71,6 +72,8 @@ game = { id, sheet, started, updated, names: ["Ann", "Ben"], opts: { target: 100
 - An empty box has **no key** (or null). `0` is a real entry. Always read numbers with `SP.n(v)` (empty → 0) and test for an entry with `SP.has(v)`.
 - A game's rule choices live in `game.opts` (never in a global), so a finished game still adds up the same way later.
 - `opts.target` (if the sheet has that option) ends the game after the round in which somebody reaches it, unless the sheet gives its own `over`.
+- More than three or four fields per player makes a chip row that scrolls sideways on a phone (the shell keeps the active chip in view). Prefer fewer fields.
+- A round field (`roundFields`) is tap-only; tapping the chosen value again clears it.
 - Helpers on `ScorePad`: `n, has, sum, clamp, best(totals, low), status(game), roundScores(def, game, i), completeRounds(def, game), ensureRound(game, i), esc`.
 
 ## Custom kind (the sheet draws its own body: bowling frames, a dart board, a rally counter)
@@ -91,7 +94,8 @@ SP.add({
 });
 ```
 - `h.esc(text)`, `h.status` (the status above, normalised), `h.names`, `h.pad({ ok: "Enter", neg: false })` = the number pad's HTML. Its keys arrive as `act(game, "key", k)` with k = `"0".."9"`, `"back"`, `"neg"`, `"prev"`, `"ok"`. Keep the typed text in `game.x` and use `SP.typeKey(text, k, { max, neg, len })`. Typing keys are grouped into one undo step.
-- Undo is automatic (a snapshot of the game before every `act`). Never keep state outside `game`.
+- Undo is automatic (a snapshot of the game before every `act` that changed the game; an `act` that returns false or changes nothing leaves no undo step). Never keep state outside `game`.
+- Toasts show at the top of the screen, so they never cover the thumb area.
 - Write user text through `h.esc`. No inline `onclick`; no browser dialogs.
 - Put the pure scoring in named functions and export them for the test: `if (typeof module === "object") module.exports = { frameScores };`
 - Sheet-only CSS: `css: ".bw-frame{…}"` on the definition (injected once). Prefix class names with the sheet id.
@@ -108,3 +112,6 @@ const g = play(SP, "golf", ["Ann", "Ben"], {}, [[4, 6], [{ pts: 3 }, { pts: 5 }]
 test("totals", () => eq(SP.status(g).totals, [7, 11]));
 ```
 Run one file with `node tests/golf.test.js`, everything with `node tests/run.js`.
+
+## Looking at it
+`node tools/ui-sweep.mjs <url or file:///…/index.html> <shots folder> [--desktop] [--only id,id] [--extras]` opens every sheet in one headless WebKit page at iPhone size (393 x 659), types a few rounds, opens the "?", finishes the game, and reports console errors, sideways overflow and whether the totals and the thumb area are on screen. Take a browser slot first and look at the screenshots it writes.

@@ -79,12 +79,12 @@
     ],
     source: "Standard Cricket rules as published by the American Darts Organization (wording as reproduced at darting.com/Darts-Rules/Cricket) and Wikipedia, Cricket (darts); checked 2026-12",
     css: ".cricket-grid{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}" +
-      ".cricket-grid th,.cricket-grid td{padding:4px 2px;height:40px;border-bottom:1px solid var(--line)}" +
+      ".cricket-grid th,.cricket-grid td{padding:1px 2px;height:32px;border-bottom:1px solid var(--line)}" +
       ".cricket-grid th{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
       ".cricket-grid td{font-size:20px;font-weight:700}" +
       ".cricket-grid .cricket-n{width:56px;color:var(--muted);font-size:16px}" +
       ".cricket-grid .cricket-up{color:var(--accent)}" +
-      ".cricket-o{display:inline-block;box-sizing:border-box;width:30px;height:30px;line-height:26px;border:2px solid var(--good);border-radius:50%;color:var(--good)}" +
+      ".cricket-o{display:inline-block;box-sizing:border-box;width:26px;height:26px;line-height:22px;font-size:17px;border:2px solid var(--good);border-radius:50%;color:var(--good)}" +
       ".cricket-dead td{opacity:.4}" +
       ".cricket-top{min-height:24px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
       ".cricket-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}" +

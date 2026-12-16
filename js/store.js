@@ -3,7 +3,7 @@
 (function (root) {
   "use strict";
   const KEY = "scorePad:v1";
-  const VERSION = "2026-12-15a";
+  const VERSION = "2026-12-15b";
 
   const DEFAULTS = {
     tab: "sheets",
@@ -14,7 +14,7 @@
     current: "",        // id of the game shown on the Game tab
     undo: {},           // { gameId: [json, ...] } newest last
     history: [],        // finished games, newest first
-    settings: { keepAwake: true },
+    settings: {},
   };
 
   function merge(base, over) {

@@ -261,7 +261,7 @@ table.mini tr:last-child td { border-bottom: 0; }
 .sheet h3 { margin: 0 0 8px; font-size: 17px; }
 .sheet p { margin: 0 0 10px; color: #c9cede; font-size: 14px; }
 .sheet .acts { display: flex; gap: 8px; justify-content: space-between; margin-top: 14px; }
-.toast { position: fixed; left: 50%; bottom: calc(var(--tabs-h) + 16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; max-width: calc(100vw - 24px);
+.toast { position: fixed; left: 50%; top: calc(62px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 60; max-width: calc(100vw - 24px);
   background: #0b0d12; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-size: 13.5px; animation: up .2s; }
 
 /* ------------------------------------------------------------- laptop */
@@ -290,6 +290,6 @@ table.mini tr:last-child td { border-bottom: 0; }
   .g-custom { padding: 16px 22px; max-width: 860px; }
   .sheet-back { align-items: center; }
   .sheet { border-radius: 16px; max-width: 450px; }
-  .toast { bottom: 24px; }
+  .chips.fields { flex-wrap: wrap; overflow: visible; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -372,6 +372,9 @@
       if (top - head < sc2.scrollTop) sc2.scrollTop = Math.max(0, top - head - 4);
       else if (top + cur.offsetHeight > sc2.scrollTop + sc2.clientHeight) sc2.scrollTop = top + cur.offsetHeight - sc2.clientHeight + 4;
     }
+    // a long row of field chips scrolls sideways: keep the one being typed in view
+    const fc = $(".chips.fields [data-f][aria-pressed='true']", view);
+    if (fc) { const row = fc.parentNode; row.scrollLeft = Math.max(0, fc.offsetLeft - row.offsetLeft - (row.clientWidth - fc.offsetWidth) / 2); }
   }
   function customAct(d, g, a, v) {
     const before = JSON.stringify(g);
@@ -699,6 +702,7 @@
       e.preventDefault(); roundsKey(d, g, k);
     });
     window.addEventListener("pagehide", () => Store.saveNow());
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") Store.saveNow(); });
   }
 
   function init() {
