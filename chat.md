@@ -2,6 +2,14 @@
 
 One entry per session, newest first.
 
+## 2026-12-15: rules check and two new sheets (builder "rules", briefed by the portfolio manager)
+- Brief: check the scoring of 12 sheets against the maker's rulebook or the governing body's rules at the source, fix what is wrong with a test seen failing first, put the link and date in each "?" and in `docs/rules-check.md`; then add sheets from a list as time allows.
+- Wrong and fixed: Rummikub's overall winner (most rounds won, then score), Rook calling a level game over. Added: Mini golf 7-stroke option, four help lines, source links and dates on all 12, published worked examples as tests for bowling (USBC sample 180, bowl.com 150) and the darts checkout table.
+- No bug found in the other nine. Pickleball could not be read at the source (site would not load).
+- New: Gin Rummy and Euchre sheets (Bicycle's rules), Yacht link under "Has its own page".
+- Shipped as `09f1b02` (version 2026-12-15c) and `efd5434` (version 2026-12-15d), both confirmed live by curl; live sweep at phone width clean for the five sheets with visible changes.
+- Not done: the other twelve sheets on the list (time), real iPhone.
+
 ## 2026-12-15: first build (builder, briefed by the portfolio manager)
 - Tim's ask: "having like score calculators for in-person games of various sorts that just help and aren't used as the game themselves might be good."
 - Built and shipped: the shell, Any game, 19 game sheets, History with per-player stats, Settings with export / import. Details and the verification list are in progress.md.
