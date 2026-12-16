@@ -10,7 +10,7 @@
   // Tim's other sites that already keep score or track a real table (from the Hub's cards). Links only.
   const OWN_PAGES = [
     ["7 Wonders", "score calculator", "seven-wonders"], ["Carcassonne", "tiles and scores", "carcassonne"],
-    ["Hearts & Spades", "scorekeeper", "hearts-spades"], ["Cover Your Assets", "score tracker", "cover-your-assets"],
+    ["Hearts & Spades", "scorekeeper", "hearts-spades"], ["Yacht", "dice score sheet", "yacht-dice"], ["Cover Your Assets", "score tracker", "cover-your-assets"],
     ["Monopoly", "money companion", "monopoly"], ["Pandemic", "table tracker", "pandemic"],
     ["Texas Hold'em", "timer and settle-up", "texas-holdem"], ["Clue", "note keeper", "clue"],
     ["Secret Hitler", "table companion", "secret-hitler-companion"], ["Skull King", "", "skull-king"], ["Catan", "", "catan-statistics"],
