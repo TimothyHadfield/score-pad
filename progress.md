@@ -44,6 +44,7 @@ Score sheets for games played in person. The phone keeps and adds the score; it 
 - `node tests/run.js`: all 20 test files pass, 193 tests (core 14 + one worked real example per sheet). Every sheet's test was seen failing against a mutated rule first; core.js had 6 mutations, 9 of 14 tests failed, then restored.
 - `node tools/ui-sweep.mjs` (headless WebKit, iPhone size 393 x 659, local files): every one of the 20 sheets set up, played, "?" opened, undone, finished into History. No console errors, no sideways overflow, Start button on screen, totals and the whole thumb area on screen in a 4-player game. Extras: 10 players, a name `<b>&'"x` shown as text, reload keeps the game, resume from the list, search "dart" finds both darts sheets.
 - Same sweep at laptop width 1440 x 900 for 9 sheets + extras (side rail, entry panel on the right).
+- **Live site** (after the push, version 2026-12-15b served): the same sweep against https://timothyhadfield.github.io/score-pad/ for Any game, Phase 10, Canasta, Darts Cricket, Bowling + extras at phone width and Any game, Darts 501 at laptop width: no failures, no console errors. Icons, manifest and sw.js answer 200.
 - Screenshots were looked at for every kind of sheet (phone) and the shell (both widths).
 
 ## NOT verified
