@@ -150,6 +150,51 @@ test("checkout: the fewest darts", () => {
   }
   eq(checkout(99).length, 3); eq(checkout(101), ["T17", "Bull"]);
 });
+// A published checkout table to compare against (not our own arithmetic): William Hill's "Darts checkout table",
+// news.williamhill.com/sport/darts/darts-checkout-table/, every finish from 170 down to 41, read 2026-12-15.
+// "S" = a single, "OB" = the outer bull (25). The table's seven numbers with no finish are left out, as it leaves them out.
+const PUBLISHED = "170:T20 T20 Bull|167:T20 T19 Bull|164:T20 T18 Bull|161:T20 T17 Bull|160:T20 T20 D20|158:T20 T20 D19|157:T20 T19 D20|" +
+  "156:T20 T20 D18|155:T20 T19 D19|154:T20 T18 D20|153:T20 T19 D18|152:T20 T20 D16|151:T20 T17 D20|150:T20 T18 D18|149:T20 T19 D16|" +
+  "148:T20 T20 D14|147:T20 T17 D18|146:T20 T18 D16|145:T20 T15 D20|144:T20 T20 D12|143:T20 T17 D16|142:T20 T14 D20|141:T20 T19 D12|" +
+  "140:T20 T20 D10|139:T19 T14 D20|138:T20 T18 D12|137:T20 T19 D10|136:T20 T20 D8|135:Bull T15 D20|134:T20 T14 D16|133:T20 T19 D8|" +
+  "132:Bull Bull D16|131:T20 T13 D16|130:T20 T20 D5|129:T19 T16 D12|128:T18 T14 D16|127:T20 T17 D8|126:T19 T19 D6|125:Bull T17 D12|" +
+  "124:T20 S14 Bull|123:T19 S16 Bull|122:T18 T18 D7|121:T20 S11 Bull|120:T20 S20 D20|119:T19 S12 Bull|118:T20 S18 D20|117:T20 S17 D20|" +
+  "116:T19 S19 D20|115:T19 S18 D20|114:T20 S14 D20|113:T19 S16 D20|112:T20 S12 D20|111:T20 S11 D20|110:T20 S10 D20|109:T19 S12 D20|" +
+  "108:T19 S19 D16|107:T20 S15 D16|106:T20 S6 D20|105:T20 S5 D20|104:T18 S10 D20|103:T20 S11 D16|102:T20 S10 D16|101:T20 S9 D16|" +
+  "100:T20 D20|99:T19 S10 D16|98:T20 D19|97:T19 D20|96:T20 D18|95:T19 D19|94:T18 D20|93:T19 D18|92:T20 D16|91:T17 D20|90:T20 D15|" +
+  "89:T19 D16|88:T20 D14|87:T17 D18|86:T18 D16|85:T15 D20|84:T20 D12|83:T17 D16|82:Bull D16|81:T19 D12|80:T20 D10|79:T19 D11|78:T18 D12|" +
+  "77:T19 D10|76:T20 D8|75:T17 D12|74:T14 D16|73:T19 D8|72:T16 D12|71:T13 D16|70:T10 D20|69:T19 D6|68:T20 D4|67:T17 D8|66:T10 D18|" +
+  "65:OB D20|64:T16 D8|63:T9 D18|62:T10 D16|61:OB D18|60:S20 D20|59:S19 D20|58:S18 D20|57:S17 D20|56:S16 D20|55:S15 D20|54:S14 D20|" +
+  "53:S13 D20|52:S12 D20|51:S11 D20|50:S10 D20|49:S9 D20|48:S8 D20|47:S7 D20|46:S6 D20|45:S5 D20|44:S4 D20|43:S3 D20|42:S2 D20|41:S1 D20";
+const pubValue = (d) => (d === "OB" ? 25 : dartValue(d.replace(/^S/, "")));
+const TABLE = PUBLISHED.split("|").map((row) => { const [n, way] = row.split(":"); return { n: +n, way: way.split(" ") }; });
+test("published table: it is itself sound (every row adds up and ends on a double or the bull)", () => {
+  eq(TABLE.length, 170 - 41 + 1 - NONE.length);
+  for (const { n, way } of TABLE) {
+    eq(way.reduce((s, d) => s + pubValue(d), 0), n, "row " + n);
+    ok(/^D\d+$/.test(way[way.length - 1]) || way[way.length - 1] === "Bull", "row " + n + " ends on " + way[way.length - 1]);
+  }
+});
+test("published table: the sheet finishes every number the table finishes, and no number the table cannot", () => {
+  const inTable = new Set(TABLE.map((r) => r.n));
+  for (let n = 41; n <= 170; n++) eq(!!checkout(n), inTable.has(n), "finish for " + n);
+});
+test("published table: the sheet never needs more darts than the table", () => {
+  const shorter = [];
+  for (const { n, way } of TABLE) {
+    const ours = checkout(n);
+    ok(ours.length <= way.length, n + ": sheet " + ours.join(" ") + " against table " + way.join(" "));
+    if (ours.length < way.length) shorter.push(n);
+  }
+  // The table plays a single and a double below 51 and keeps off the bull as a last dart; the sheet shows the one-dart bull at 50
+  // and the two-dart bull finishes (treble then bull) at 101, 104, 107 and 110. Nothing else may differ in length.
+  eq(shorter.sort((a, b) => a - b), [50, 101, 104, 107, 110]);
+});
+test("published table: the big finishes are the same darts", () => {
+  for (const n of [170, 167, 164, 161, 160, 158, 157, 156, 155, 154, 153, 152, 151, 150]) {
+    eq(checkout(n), TABLE.find((r) => r.n === n).way, "finish " + n);
+  }
+});
 test("checkout: straight out may end on anything", () => {
   eq(checkout(1, false), ["1"]);
   eq(checkout(180, false), ["T20", "T20", "T20"]);

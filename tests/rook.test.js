@@ -49,6 +49,30 @@ test("another target: 500 keeps the game going at 300; a set team can win later"
   const s = SP.status(play(SP, "rook", NAMES, { target: 100 }, [[B(100, 95), P(25)], [P(20), B(100, 100)]]));
   eq(s.totals, [-80, 125]); eq(s.over, true); eq(s.winners, [1]);
 });
+// Hasbro's rules sheet (hasbro.com/common/instruct/Rook.PDF, read 2026-12-15), its own scoring example:
+// the side that took the bid at 95 captured only 75: the full 95 comes off and the 75 does not count; the others score 45.
+test("Hasbro's scoring example: bid 95, took 75, the others took 45", () => {
+  eq(mod.handScores([95, null], [75, 45]), [-95, 45]);
+  eq(SP.status(play(SP, "rook", NAMES, {}, [[B(95, 75), P(45)]])).totals, [-95, 45]);   // "-95 if it's the first hand"
+});
+// Same sheet: both sides past 300 in the same hand = the higher total wins; level = play another hand.
+// Added by hand:  120/0, 0/120, 190/170, 230/250, then Us bid 70 and take 70 (Them 50): 300 / 300.
+const LEVEL = [[B(120, 120), P(0)], [P(0), B(120, 120)], [B(70, 70), P(50)], [P(40), B(70, 80)], [B(70, 70), P(50)]];
+test("level at 300: not over, another hand decides it", () => {
+  const s = SP.status(play(SP, "rook", NAMES, {}, LEVEL));
+  eq(s.totals, [300, 300]);
+  eq(s.over, false); eq(s.winners, []);
+  const s2 = SP.status(play(SP, "rook", NAMES, {}, LEVEL.concat([[B(75, 80), P(40)]])));
+  eq(s2.totals, [380, 340]); eq(s2.over, true); eq(s2.winners, [0]);
+});
+test("both past 300 in the same hand: the higher total wins", () => {
+  // 230/250 after four hands, then Them bid 70 and take 70 (Us 50): 280 / 320 is one side only; make both cross:
+  const rows = LEVEL.slice(0, 4).concat([[P(70), B(50, 50)]]);          // 300 / 300 would be level, so Us take 75: 305 / 295
+  rows[4] = [P(75), B(45, 45)];
+  rows.push([P(20), B(100, 100)]);                                       // 325 / 395
+  const s = SP.status(play(SP, "rook", NAMES, {}, rows));
+  eq(s.totals, [325, 395]); eq(s.over, true); eq(s.winners, [1]);
+});
 test("boxes show the score and whether the bid was made", () => {
   const g = play(SP, "rook", NAMES, {}, GAME);
   eq(def.cell(g.rounds[0], 0, g, 0), { t: "90", s: "bid 85" });

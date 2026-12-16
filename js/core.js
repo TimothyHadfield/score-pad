@@ -131,7 +131,7 @@
       const allIn = done === game.rounds.length && done > 0;
       over = (fixed > 0 && done >= fixed) || (target > 0 && allIn && totals.some((t) => t >= target));
     }
-    const leaders = anyEntry ? best(totals, low) : [];
+    const leaders = anyEntry ? (def.leaders ? def.leaders(game, totals) : best(totals, low)) : [];   // a sheet's leaders(game, totals) replaces "best total"
     const winners = def.winners ? def.winners(game, totals) : leaders;
     const round = Math.min(done, fixed > 0 ? fixed - 1 : done);
     const dealer = val(def.dealer, game) ? (n(game.firstDealer) + done) % game.names.length : -1;

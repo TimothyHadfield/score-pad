@@ -149,7 +149,7 @@
       "The tenth frame gives two more rolls after a strike and one more after a spare.",
       "Green is whoever is ahead counting every roll so far, so a string of strikes still leads before its score shows.",
     ],
-    source: "Standard ten-pin scoring (United States Bowling Congress, bowl.com, Keeping score)",
+    source: "United States Bowling Congress Playing Rules, rules 2a and 3a to 3f (with the rule book's sample scoresheet, 180), read as the copy at bookofthrees.com/media/Rules_USBC.pdf; and bowl.com/keeping-score (its example game, 150). Read 2026-12-15.",
     css,
 
     init(game) { game.x = { rolls: game.names.map(() => []) }; },

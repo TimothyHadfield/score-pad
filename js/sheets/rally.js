@@ -117,7 +117,7 @@
       "Other: every rally is a point and the winner serves, to 21 unless you set Play to.",
       "After a game, Next game keeps the games won and swaps who serves first.",
     ],
-    source: "ITTF Laws of Table Tennis; FIVB Official Volleyball Rules; USA Pickleball rulebook",
+    source: "Volleyball: FIVB Official Volleyball Rules 2025-2028, rules 6.2 and 6.3.2, fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf. Ping pong: ITTF Laws of Table Tennis 2.11 and 2.13.3, read in Table Tennis England's printing (newsarchive.tabletennisengland.co.uk/content/uploads/2010/05/Laws-2015-16.pdf). Both read 2026-12-15. Pickleball: USA Pickleball rulebook, section 4 (their site would not load for this check, so that part is from summaries).",
     css,
 
     init(game) { game.x = { log: [], first: 0, games: [0, 0], done: [] }; },

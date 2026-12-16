@@ -51,6 +51,7 @@ A sheet holds **scoring categories and arithmetic only**. For a commercial game 
     finalScore: (game) => [/* per column */],            // replaces "count x mult" for the finals rows
     over: (game, totals, doneRounds) => false,           // replaces "fixedRounds reached, or somebody reached opts.target"
     winners: (game, totals) => [/* column indexes */],   // replaces "best total"
+    leaders: (game, totals) => [/* column indexes */],   // who is ahead while the game runs, when that is not "best total" (Rummikub: most rounds won)
     extra: (game, p, totals) => "Phase 4",               // small line under a player's total
     meta: (game, status) => "Hand 4 · 7 cards",          // the small line under the sheet's name
     filled: (round, p, game, i) => true,                 // replaces "the first num field has an entry"

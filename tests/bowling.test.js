@@ -24,6 +24,28 @@ function roll(g, pins) { return def.act(g, "roll", String(pins), H); }
 const MIXED = [7, 2, 10, 8, 2, 9, 0, 10, 10, 7, 1, 6, 4, 0, 8, 10, 9, 1];
 const MIXED_RUN = [9, 29, 48, 57, 84, 102, 110, 120, 128, 148];
 
+// Published examples, read at the source on 2026-12-15 (not our own arithmetic):
+// 1. USBC Playing Rules, Rule 3a, the sample scoresheet printed under the rule:
+//    X | X | X | 7 2 | 8 / | F 9 | X | 7 / | 9 - | X X 8   running 30 57 76 85 95 104 124 143 152 180   (F = a foul, no pins)
+const USBC = [10, 10, 10, 7, 2, 8, 2, 0, 9, 10, 7, 3, 9, 0, 10, 10, 8];
+const USBC_RUN = [30, 57, 76, 85, 95, 104, 124, 143, 152, 180];
+// 2. bowl.com/keeping-score, the game it walks through:
+//    8 - | 5 / | 3 5 | 8 1 | 7 1 | X | 9 / | X | X | 8 / 6    running 8 21 29 38 46 66 86 114 134 150
+const BOWLCOM = [8, 0, 5, 5, 3, 5, 8, 1, 7, 1, 10, 9, 1, 10, 10, 8, 2, 6];
+const BOWLCOM_RUN = [8, 21, 29, 38, 46, 66, 86, 114, 134, 150];
+test("USBC rule book sample scoresheet (Rule 3a): 180, every frame as printed", () => {
+  eq(frameScores(USBC), USBC_RUN);
+  eq(total(USBC), 180); eq(finished(USBC), true);
+  eq(marks(USBC), [["", "X"], ["", "X"], ["", "X"], ["7", "2"], ["8", "/"], ["-", "9"], ["", "X"], ["7", "/"], ["9", "-"], ["X", "X", "8"]]);
+});
+test("USBC Rule 3c and 3d: a double counts 20 plus the next roll, a triple counts 30", () => {
+  eq(frameScores([10, 10, 7])[0], 27);
+  eq(frameScores([10, 10, 10])[0], 30);
+});
+test("bowl.com Keeping Score example game: 150, every frame as published", () => {
+  eq(frameScores(BOWLCOM), BOWLCOM_RUN);
+  eq(total(BOWLCOM), 150); eq(finished(BOWLCOM), true);
+});
 test("perfect game: twelve strikes is 300", () => {
   const r = fill(12, 10);
   eq(frameScores(r), [30, 60, 90, 120, 150, 180, 210, 240, 270, 300]);

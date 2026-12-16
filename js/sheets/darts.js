@@ -126,7 +126,7 @@
       "Bust, so the turn scores nothing: going below 0, and with double out being left on 1 or finishing without a double.",
       "From 170 down the sheet shows one way to finish. The average counts every turn as three darts.",
     ],
-    source: "Standard 501 (x01) rules as used by the darts bodies; bust rule and no-finish numbers checked against dartcounter.net/darts-manual/darts-rules (2026-12)",
+    source: "World Darts Federation Playing Rules 2.01 to 2.09 and 3.01 (straight start, double finish, the bull is 50 and a double, bust rule), site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf. Ways out compared with the checkout table at news.williamhill.com/sport/darts/darts-checkout-table. Read 2026-12-15.",
     css: ".darts-top{display:flex;align-items:center;gap:10px;min-height:52px;margin-bottom:6px}" +
       ".darts-who{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
       ".darts-out{font-size:15px;font-weight:600;color:var(--good);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +

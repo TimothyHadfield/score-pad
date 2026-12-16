@@ -48,7 +48,7 @@
       "Everybody loses their own tiles. The player who went out gains everybody else's.",
       "A tie goes to whoever was ahead before the tiles were counted.",
     ],
-    source: "Scrabble rules, Hasbro (end of game scoring).",
+    source: "Hasbro's Scrabble game rules, hasbro.com/common/instruct/Scrabble_(2003).pdf (Scoring 8 and 9, How to win). Read 2026-12-15.",
   });
 
   if (typeof module === "object" && module.exports) module.exports = { tilesLeftScores, turnTotals, scrabbleWinners };

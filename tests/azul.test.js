@@ -21,6 +21,8 @@ const ROUNDS = [
   [{ pts: 15 }, { pts: 11, floor: 4 }],
 ];
 
+// Rules read at the source 2026-12-15 (Azul rulebook, Plan B Games / Next Move: Scoring, End of the game). The floor line
+// reads -1 -1 -2 -2 -2 -3 -3, and the rulebook's own example loses 8 for four tiles plus the starting player marker (5 spaces).
 test("floor penalty table", () => {
   eq([0, 1, 2, 3, 4, 5, 6, 7].map(mod.floorPenalty), [0, 1, 2, 4, 6, 8, 11, 14]);
   eq(mod.floorPenalty(9), 14);                          // only seven spaces: extra tiles cost nothing more

@@ -47,12 +47,13 @@
       "After each hand, type the points left in each player's hand. Whoever went out gets 0.",
       "Tick Phase done for everyone who laid down their phase that hand. The sheet keeps each player's phase.",
       "The game ends after a hand in which somebody finishes phase 10. If more than one does, the lowest total wins.",
+      "If those totals are level too, the tied players play phase 10 again and the first to go out wins.",
       "The quick buttons add one card at a time.",
     ],
     helpHTML: () => "<table class='mini'><tr><th>Card left in hand</th><th>Points</th></tr>" +
       "<tr><td>1 to 9</td><td>5</td></tr><tr><td>10 to 12</td><td>10</td></tr>" +
       "<tr><td>Skip</td><td>15</td></tr><tr><td>Wild</td><td>25</td></tr></table>",
-    source: "Mattel's Phase 10 instruction sheet (card values), Wikipedia: Phase 10 (ending and ties). Checked 2026-12-15.",
+    source: "Mattel's Phase 10 instruction sheet, service.mattel.com/instruction_sheets/GKD74-Eng.pdf (Scoring, Winning the game). Read 2026-12-15.",
   });
 
   if (typeof module === "object" && module.exports) module.exports = { phasesDone, finishers, handScores, pickWinners, LAST };

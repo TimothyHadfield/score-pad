@@ -35,6 +35,46 @@ test("pool ran out, nobody went out: lowest rack wins, the others lose the diffe
 test("pool ran out with a tie for lowest: the tied players split the sum", () => {
   eq(mod.rummikubRound([5, 5, 30, 9]), [14, 14, -25, -4]);           // 25 + 4 = 29, split 14 each (rounded down)
 });
+// The publisher's own sample score table (rummikub.com rules PDF 2600-English-1.pdf, "Sample score table", read 2026-12-15):
+//           A     B     C     D
+// Game 1  +24    -5   -16    -3     racks 0, 5, 16, 3
+// Game 2   -6   -11   +22    -5     racks 6, 11, 0, 5
+// Game 3  -32   -13    -2   +47     racks 32, 13, 2, 0
+// Total   -14   -29    +4   +39
+const SAMPLE = [[0, 5, 16, 3], [6, 11, 0, 5], [32, 13, 2, 0]];
+test("publisher's sample score table: every game and the totals", () => {
+  eq(mod.rummikubRound(SAMPLE[0]), [24, -5, -16, -3]);
+  eq(mod.rummikubRound(SAMPLE[1]), [-6, -11, 22, -5]);
+  eq(mod.rummikubRound(SAMPLE[2]), [-32, -13, -2, 47]);
+  eq(SP.status(play(SP, "rummikub", NAMES, { win: "games" }, SAMPLE)).totals, [-14, -29, 4, 39]);
+});
+test("publisher's rule: most games won wins; equal games go to the higher score", () => {
+  // Sample table: A, C and D won one game each, so the highest score (D, +39) is ahead.
+  const s = SP.status(play(SP, "rummikub", NAMES, { win: "games" }, SAMPLE));
+  eq(mod.gamesWon(play(SP, "rummikub", NAMES, { win: "games" }, SAMPLE)), [1, 0, 1, 1]);
+  eq(s.leaders, [3]);
+  // Added by hand: Ann wins two small games (+5, +4), Ben one big one (+60). Totals Ann -51, Ben +51.
+  const g = play(SP, "rummikub", ["Ann", "Ben"], { win: "games" }, [[0, 5], [0, 4], [60, 0]]);
+  eq(SP.status(g).totals, [-51, 51]);
+  eq(mod.gamesWon(g), [2, 1]);
+  eq(SP.status(g).leaders, [0]);                       // Ann: more games won, although behind on points
+  eq(SP.status(g).sub, ["Won 2", "Won 1"]);
+  eq(SP.summarize(g, 1).winners, [0]);                 // what History records
+});
+test("option Top score: the highest total is ahead, as many tables play it", () => {
+  const g = play(SP, "rummikub", ["Ann", "Ben"], { win: "score" }, [[0, 5], [0, 4], [60, 0]]);
+  eq(SP.status(g).leaders, [1]);
+});
+test("a new game uses the publisher's rule; a game saved before the option existed keeps top score", () => {
+  eq(SP.newGame("rummikub", ["Ann", "Ben"]).opts.win, "games");
+  const old = play(SP, "rummikub", ["Ann", "Ben"], {}, [[0, 5], [0, 4], [60, 0]]);
+  delete old.opts.win;
+  eq(SP.status(old).leaders, [1]);
+});
+test("a round still being typed in counts for nobody", () => {
+  const g = play(SP, "rummikub", ["Ann", "Ben", "Cal"], { win: "games" }, [[0, 5, 9], [0, 7, {}]]);
+  eq(mod.gamesWon(g), [1, 0, 0]);
+});
 test("two players", () => {
   eq(SP.status(play(SP, "rummikub", ["Ann", "Ben"], {}, [[0, 17], [44, 0]])).totals, [-27, 27]);
 });

@@ -55,6 +55,21 @@ test("the small line shows the hole and its par", () => {
   SP.ensureRound(g, 5).r = { par: 4 };
   eq(def.meta(g, SP.status(g)), "Hole 6 of 9 · par 4");
 });
+// British Minigolf Association Competition Rules (January 2026), 3.3.1, read 2026-12-15:
+// every stroke counts; a ball not holed after six strokes stops there and the hole scores seven.
+test("stroke limit 7 (minigolf competition rule): more than six strokes scores 7", () => {
+  const rows = [[2, 9, 7], [3, 6, 8]];
+  const s = SP.status(play(SP, "minigolf", NAMES, { holes: 9, cap: 7 }, rows));
+  eq(s.totals, [5, 13, 14]);                                             // Ben 7 + 6, Cal 7 + 7
+  eq(s.sub, [MINUS + "1", "+7", "+8"]);
+  const g = play(SP, "minigolf", NAMES, { holes: 9, cap: 7 }, rows);
+  eq(def.cell(g.rounds[0], 1, g, 0), { t: "7", s: "max" });
+  eq(def.cell(g.rounds[0], 0, g, 0), { t: "2", s: "" });
+});
+test("no stroke limit by default (disc golf has none: PDGA 808 counts every throw)", () => {
+  eq(SP.newGame("minigolf", NAMES).opts.cap, 0);
+  eq(SP.status(play(SP, "minigolf", NAMES, { holes: 9 }, [[2, 9, 7]])).totals, [2, 9, 7]);
+});
 test("par text", () => {
   eq([0, 3, -2, 12].map(mod.parText), ["E", "+3", MINUS + "2", "+12"]);
 });

@@ -3,7 +3,7 @@
 (function (root) {
   "use strict";
   const KEY = "scorePad:v1";
-  const VERSION = "2026-12-15b";
+  const VERSION = "2026-12-15c";
 
   const DEFAULTS = {
     tab: "sheets",

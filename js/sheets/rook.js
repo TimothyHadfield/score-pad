@@ -39,6 +39,13 @@
       { key: "target", label: "Play to", type: "num", def: 300, max: 9999, help: "The game ends after the hand in which a team reaches this score. 300 is the usual game; some play to 500. 0 means no target." },
     ],
     filled: (round, p) => SP.has(round.p[p] && round.p[p].pts),
+    // Over once a team is at the target after a full hand, unless the teams are level: then another hand is played.
+    over: (game, totals, done) => {
+      const target = SP.n(game.opts && game.opts.target);
+      if (!(target > 0) || !done || done !== game.rounds.length) return false;
+      const top = Math.max(...totals);
+      return top >= target && totals.filter((t) => t === top).length === 1;
+    },
     score: (round) => roundScores(round),
     cell: (round, p) => {
       const sc = roundScores(round)[p];
@@ -50,11 +57,12 @@
       "Type the bid for the team that won the bidding and leave the other team's bid empty.",
       "Then type the points each team took in tricks.",
       "A team that makes its bid scores what it took. A team that falls short loses its bid and scores nothing for that hand. The other team always scores what it took.",
+      "The rules play to 300. If both teams pass the target in the same hand the higher total wins, and level teams play another hand.",
     ],
     helpHTML: () => "<table class='mini'><tr><th>Counter</th><th>Points</th></tr>" +
       "<tr><td>Each 5</td><td>5</td></tr><tr><td>Each 10</td><td>10</td></tr><tr><td>Each 14</td><td>10</td></tr>" +
       "<tr><td>The Rook card</td><td>20</td></tr><tr><td>Whole hand</td><td>120</td></tr></table>",
-    source: "pagat.com/kt5/rook.html (Kentucky Discard, the tournament game) and Hasbro's Rook rules for a failed bid. Checked 2026-12-15.",
+    source: "Hasbro's Rook rules sheet, hasbro.com/common/instruct/Rook.PDF (the partnership game for 4: counters, failed bid, 300, ties). Read 2026-12-15. Also pagat.com/kt5/rook.html.",
   });
 
   if (typeof module === "object" && module.exports) module.exports = { bidderOf, handScores, roundScores };

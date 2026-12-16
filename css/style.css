@@ -171,7 +171,7 @@ table.mini tr:last-child td { border-bottom: 0; }
 .cols.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 12px; }
 .help-list { margin: 0 0 10px; padding-left: 18px; color: #c9cede; font-size: 14px; }
 .help-list li { margin-bottom: 5px; }
-.src { font-size: 12.5px !important; }
+.src { font-size: 12.5px !important; overflow-wrap: anywhere; }
 .menu { display: flex; flex-direction: column; gap: 8px; }
 .result td { font-size: 16px; padding: 8px 4px; }
 

@@ -12,7 +12,7 @@
     ["Food", "Food stored on birds, 1 point each"],
     ["Tucked", "Cards tucked under birds, 1 point each"],
   ];
-  const NECTAR = ["Nectar", "Nectar: 5 for most spent in a habitat, 2 for second"];
+  const NECTAR = ["Nectar", "Nectar spent, in each habitat: 5 for the most, 2 for second"];
 
   /** The category rows for this game: six, or seven with the nectar row switched on. */
   function categories(game) { return game.opts && game.opts.nectar ? BASE.concat([NECTAR]) : BASE; }
@@ -35,10 +35,11 @@
       "Eggs, stored food and tucked cards are 1 point each: just count them.",
       "The sheet adds the categories. Highest total wins.",
       "A tie goes to whoever has more unused food tokens.",
+      "Nectar row (Oceania): score each of the three habitats. You need at least 1 nectar there. Tied players add the places they share and split them, rounded down: two tied for most get 3 each.",
     ],
     helpHTML: (game) => "<table class='mini'><tr><th>Row</th><th>What to count</th></tr>" +
       categories(game || {}).map((c) => "<tr><td>" + SP.esc(c[0]) + "</td><td>" + SP.esc(c[1]) + "</td></tr>").join("") + "</table>",
-    source: "Wingspan rulebook, Stonemaier Games (2019); Oceania expansion (2020) for nectar.",
+    source: "Stonemaier Games' Wingspan rulebook (Game End and Scoring) and Oceania Expansion rulebook r9 (nectar), linked from stonemaiergames.com/games/wingspan/rules; the files were read as copies at cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Wingspan.pdf and concordlibrary.org/uploads/pages/doc/WS_OE_Rulebook_r9.pdf. Read 2026-12-15.",
   });
 
   if (typeof module === "object" && module.exports) module.exports = { categories, rowCount };

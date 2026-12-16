@@ -77,7 +77,7 @@
       "Tap Next player to end the turn, also when every dart missed.",
       "You win with every number closed and the most points, or equal most.",
     ],
-    source: "Standard Cricket rules as published by the American Darts Organization (wording as reproduced at darting.com/Darts-Rules/Cricket) and Wikipedia, Cricket (darts); checked 2026-12",
+    source: "American Darts Organization tournament rules, Cricket rules 1 to 12, as reprinted at cyberdarts.com/ado/adorules.html (1995 edition; adodarts.com has the current one). Cut-throat is a common variant, not in those rules. Read 2026-12-15.",
     css: ".cricket-grid{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}" +
       ".cricket-grid th,.cricket-grid td{padding:1px 2px;height:32px;border-bottom:1px solid var(--line)}" +
       ".cricket-grid th{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +

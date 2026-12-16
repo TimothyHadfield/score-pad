@@ -33,7 +33,7 @@
     helpHTML: () => "<table class='mini'><tr><th>Card left in hand</th><th>Points</th></tr>" +
       "<tr><td>3 to 10</td><td>its number</td></tr><tr><td>Jack</td><td>11</td></tr><tr><td>Queen</td><td>12</td></tr><tr><td>King</td><td>13</td></tr>" +
       "<tr><td>This round's wild rank</td><td>20</td></tr><tr><td>Joker</td><td>50</td></tr></table>",
-    source: "Five Crowns rules (PlayMonster / Set Enterprises), cross-checked with Wikipedia: Five Crowns (card game). Checked 2026-12-15.",
+    source: "Five Crowns instructions from the maker, setgame.com/sites/default/files/instructions/FIVE%20CROWNS%20-%20ENGLISH_0.pdf (card values, eleven hands, low score wins). Read 2026-12-15.",
   });
 
   if (typeof module === "object" && module.exports) module.exports = { cardsIn, wildOf, metaLine, roundScores, ROUNDS };

@@ -56,13 +56,14 @@
     help: [
       "Each round, enter the points a player got from placing tiles on the wall, then how many tiles sit on their floor line.",
       "The sheet turns the floor tiles into the penalty. A score never drops below 0.",
+      "The starting player marker counts as a floor tile.",
       "At the end, count each player's complete rows, columns and colors (all five of one color).",
       "A tie goes to the player with more complete rows.",
     ],
     helpHTML: () => "<table class='mini'><tr><th>Floor tiles</th>" + [1, 2, 3, 4, 5, 6, 7].map((k) => "<td>" + k + "</td>").join("") + "</tr>" +
       "<tr><th>Penalty</th>" + [1, 2, 3, 4, 5, 6, 7].map((k) => "<td>−" + FLOOR[k] + "</td>").join("") + "</tr></table>" +
       "<table class='mini'><tr><th>At the end</th><th>Each</th></tr><tr><td>Complete row</td><td>2</td></tr><tr><td>Complete column</td><td>7</td></tr><tr><td>Complete color</td><td>10</td></tr></table>",
-    source: "Azul rulebook, Plan B Games (2017).",
+    source: "Azul rulebook, Plan B Games / Next Move (Scoring, End of the game), read as the copy at dover.nh.gov/Assets/government/city-operations/library/borrow/library-of-things/azul-rulebook.pdf. Read 2026-12-15.",
   });
 
   if (typeof module === "object" && module.exports) module.exports = { floorPenalty, azulRounds, azulWinners };
