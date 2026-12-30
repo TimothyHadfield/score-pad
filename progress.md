@@ -5,7 +5,7 @@ Read order: this file → CLAUDE.md → direction.md → docs/adding-a-sheet.md 
 Last updated: 2026-12-15 (rules check of 12 sheets shipped; Gin Rummy and Euchre added).
 
 - Live: https://timothyhadfield.github.io/score-pad/ · Repo: https://github.com/TimothyHadfield/score-pad
-- Version stamp (Settings, bottom): **2026-12-15d**. Site code = commit `efd5434` (rules check = `09f1b02`); later commits are handoff files only.
+- Version stamp (Settings, bottom): **2026-12-30** (the "Score Pad" name at the top left opens the games menu). Before it: `efd5434` = 2026-12-15d (rules check = `09f1b02`).
 - **Rules check table: `docs/rules-check.md`** (one row per sheet: source link, what was compared, what changed, what is still unconfirmed). Read it before touching any sheet's scoring.
 - Not on the Hub yet (the Hub repo was off limits for this build). Suggested card is at the bottom of this file.
 
