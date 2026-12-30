@@ -10,11 +10,11 @@
   // Tim's other sites that already keep score or track a real table (from the Hub's cards). Links only.
   const OWN_PAGES = [
     ["7 Wonders", "score calculator", "seven-wonders"], ["Carcassonne", "tiles and scores", "carcassonne"],
-    ["Hearts & Spades", "scorekeeper", "hearts-spades"], ["Yacht", "dice score sheet", "yacht-dice"], ["Cover Your Assets", "score tracker", "cover-your-assets"],
+    ["Hearts & Spades", "scorekeeper", "hearts-spades"], ["Yacht", "dice score sheet", "yacht-dice", "yahtzee"], ["Cover Your Assets", "score tracker", "cover-your-assets"],
     ["Monopoly", "money companion", "monopoly"], ["Pandemic", "table tracker", "pandemic"],
-    ["Texas Hold'em", "timer and settle-up", "texas-holdem"], ["Clue", "note keeper", "clue"],
-    ["Secret Hitler", "table companion", "secret-hitler-companion"], ["Skull King", "", "skull-king"], ["Catan", "", "catan-statistics"],
-  ];
+    ["Texas Hold'em", "timer and settle-up", "texas-holdem", "poker"], ["Clue", "note keeper", "clue", "cluedo"],
+    ["Secret Hitler", "table companion", "secret-hitler-companion"], ["Skull King", "", "skull-king"], ["Catan", "", "catan-statistics", "settlers"],
+  ];   // 4th = another name people search for
   let tab = "sheets";
   const ui = { q: "", setup: null, buf: "", fresh: true, typing: "", hist: "" };
 
@@ -23,13 +23,29 @@
   let toastT = null;
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2400); }
   function sheetOpen() { return !$("#sheet-back").hidden; }
+  // One history entry per open pop-up, so the phone's Back closes it and the page behind stays. Closing it any
+  // other way steps that entry back; what comes next (go, a new pop-up's entry) waits for that step.
+  let stepping = false, after = [];
+  const onSheetEntry = () => !!(history.state && history.state.sheet);
+  function stepBack() { if (!stepping) { stepping = true; history.back(); } }
+  function addEntry() {
+    if (stepping) { after.push(addEntry); return; }
+    if (sheetOpen() && !onSheetEntry()) { try { history.pushState({ sheet: 1 }, "", location.href); } catch (e) { /* ignore */ } }
+  }
+  function onPop() {
+    if (stepping) { stepping = false; const todo = after; after = []; if (todo.length) { todo.forEach((f) => f()); return; } }
+    if (onSheetEntry()) { if (!sheetOpen()) stepBack(); return; }   // Forward to a pop-up that is gone
+    if (sheetOpen()) { hideSheet(); if (tab === "game") renderGame(); if (location.hash.slice(1) === shownHash) return; }
+    route();
+  }
   function openSheet(html, wire) {
     const old = $("#sheet"), s = old.cloneNode(false);   // a fresh node, so the last sheet's listeners are gone
     old.replaceWith(s);
-    s.innerHTML = html; $("#sheet-back").hidden = false; s.scrollTop = 0;
+    s.innerHTML = html; $("#sheet-back").hidden = false; s.scrollTop = 0; addEntry();
     if (wire) wire(s);
   }
-  function closeSheet() { $("#sheet-back").hidden = true; $("#sheet").innerHTML = ""; }
+  function hideSheet() { $("#sheet-back").hidden = true; $("#sheet").innerHTML = ""; }
+  function closeSheet() { hideSheet(); if (onSheetEntry()) stepBack(); }
   function helpDot(key) { return `<button class="help" data-help="${esc(key)}" aria-label="Why">?</button>`; }
   function curGame() { return D().active.find((g) => g.id === D().current) || null; }
   function sideWord(d, many) { const w = (d && d.side) || "Player"; return many ? w + "s" : w; }
@@ -73,7 +89,7 @@
       if (!items.length) continue;
       out += `<div class="sec"><h3>${gname}</h3>` + items.map((d) => `<button class="lrow" data-sheet="${esc(d.id)}"><b>${esc(d.name)}</b><span class="muted">${esc(d.blurb || "")}</span></button>`).join("") + `</div>`;
     }
-    const own = OWN_PAGES.filter((o) => hit(o[0], o[1]));
+    const own = OWN_PAGES.filter((o) => hit(o[0], o[1] + " " + (o[3] || "")));
     if (own.length) {
       out += `<div class="sec"><h3>Has its own page</h3>` + own.map((o) => `<a class="lrow" href="https://timothyhadfield.github.io/${o[2]}/"><b>${esc(o[0])}</b><span class="muted">${esc(o[1])}</span></a>`).join("") + `</div>`;
     }
@@ -229,7 +245,11 @@
   }
   function roundsKey(d, g, k) {
     const info = rowsInfo(d, g), f = curField(info);
-    if (k === "ok") return move(d, g, 1);
+    if (k === "ok") {
+      // passing an empty box is a step of its own: Undo comes back to it instead of deleting the score before it
+      const blank = f && (!f.type || f.type === "num") ? !SP.has(getStored(g, info)) : info.c.k === "r" && !SP.cellFilled(d, g, info.c.i, info.c.p);
+      return move(d, g, 1, blank ? JSON.stringify(g) : "");
+    }
     if (k === "prev") return move(d, g, -1);
     if (!f || (f.type && f.type !== "num")) return;
     const stored = getStored(g, info);
@@ -252,7 +272,7 @@
     setStored(g, info, v);
     touch(g); renderGame();
   }
-  function move(d, g, dir) {
+  function move(d, g, dir, before) {
     const info = rowsInfo(d, g), c = info.c, N = g.names.length, nums = info.nums;
     const first = nums.length ? nums[0] : 0, lastF = nums.length ? nums[nums.length - 1] : 0;
     if (c.k === "r") {
@@ -271,6 +291,7 @@
       if (c.p < N - 1) c.p++; else if (c.i < info.finals.length - 1) { c.i++; c.p = 0; }
     } else if (c.p > 0) c.p--; else if (c.i > 0) { c.i--; c.p = N - 1; }
     else { c.k = "r"; c.i = info.fixed ? info.fixed - 1 : Math.max(0, g.rounds.length - 1); c.p = N - 1; c.f = lastF; }
+    if (before && JSON.stringify(g) !== before) pushUndo(g.id, before);
     resetTyping(); Store.save(); renderGame();
   }
   function roundsHTML(d, g, st) {
@@ -551,8 +572,9 @@
     const pg = $("#view-" + t + " .page");
     if (pg) pg.scrollTop = 0;
   }
+  let shownHash = "";
   function route() {
-    const h = location.hash.slice(1);
+    const h = shownHash = location.hash.slice(1);
     if (h.startsWith("new/") && SP.get(h.slice(4))) {
       if (!ui.setup || ui.setup.id !== h.slice(4)) initSetup(h.slice(4));
       return show("sheets");
@@ -561,14 +583,15 @@
     show(TABS.includes(h) ? h : "sheets");
   }
   function go(h, replace) {
+    if (stepping) { after.push(() => go(h, replace)); return; }
     if (location.hash.slice(1) !== h) { try { history[replace ? "replaceState" : "pushState"](null, "", "#" + h); } catch (e) { /* ignore */ } }
     route();
   }
 
   function wire() {
     $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) { if (b.dataset.tab === "sheets") ui.setup = null; go(b.dataset.tab); } });
-    window.addEventListener("popstate", route);
-    window.addEventListener("hashchange", route);
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("hashchange", () => { if (location.hash.slice(1) !== shownHash) route(); });
     $("#sheet-back").addEventListener("click", (e) => { if (e.target.id === "sheet-back" || e.target.closest("[data-close]")) { closeSheet(); if (tab === "game") renderGame(); } });
     document.addEventListener("click", (e) => {
       const hd = e.target.closest("[data-help]");
@@ -713,6 +736,7 @@
     const h = location.hash.slice(1);
     const start = h.startsWith("new/") || TABS.includes(h) ? h : (D().tab === "game" && curGame() ? "game" : TABS.includes(D().tab) && D().tab !== "game" ? D().tab : "sheets");
     go(start, true);
+    if (onSheetEntry()) stepBack();   // reloaded with a pop-up open
     if (root.PWA) root.PWA.safeToReload = () => !sheetOpen() && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) && (tab !== "game" || ui.fresh);
   }
 
