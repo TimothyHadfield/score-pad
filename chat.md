@@ -2,6 +2,11 @@
 
 One entry per session, newest first.
 
+## 2026-12-30: new-user test fixes (builder, briefed by the portfolio manager)
+- Found by the tester: Next with nothing typed, then Undo, deleted the previous player's real score; Back with help open left the game; "yahtzee" found nothing.
+- Cause: only typed scores went on the undo list, so Undo skipped the empty Next and took back the score before it. Pop-ups had no history entry.
+- Fixed as in progress.md. An empty Next is not stored as a 0. `tests/ui.browser.mjs` failed on the old code at both sizes, passes now; `node tests/run.js` green.
+
 ## 2026-12-15: rules check and two new sheets (builder "rules", briefed by the portfolio manager)
 - Brief: check the scoring of 12 sheets against the maker's rulebook or the governing body's rules at the source, fix what is wrong with a test seen failing first, put the link and date in each "?" and in `docs/rules-check.md`; then add sheets from a list as time allows.
 - Wrong and fixed: Rummikub's overall winner (most rounds won, then score), Rook calling a level game over. Added: Mini golf 7-stroke option, four help lines, source links and dates on all 12, published worked examples as tests for bowling (USBC sample 180, bowl.com 150) and the darts checkout table.

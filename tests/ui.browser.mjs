@@ -71,7 +71,7 @@ for (const [name, engine, width, height] of [["phone", "webkit", 393, 659], ["la
     await p.click('[data-s="start"]'); await p.waitForTimeout(150); await p.click('#view-game [data-g="menu"]'); await p.click('[data-m="discard"]'); await p.click("[data-yes]"); await p.waitForTimeout(300); s = await state();
     ok(`${name}: Discard goes to the list of sheets`, s.hash === "#sheets" && s.tab === "sheets" && !s.sheet && !s.cur, s);
     await p.click('[data-sheet="any"]'); await p.click('[data-s="start"]'); await key(9); await p.click('#view-game [data-g="menu"]'); await p.click('[data-m="finish"]'); await p.waitForTimeout(250); await p.click('[data-r="again"]'); await p.waitForTimeout(300); s = await state();
-    ok(`${name}: New game from the result opens the setup with the same names`, s.hash === "#new/any" && !s.sheet && (await p.inputValue('[data-n="0"]')) === "", s);
+    ok(`${name}: New game from the result opens the setup with the same names`, s.hash === "#new/any" && !s.sheet && (await p.inputValue('[data-n="0"]')) === "Player 1", { s, name: await p.inputValue('[data-n="0"]') });
     await p.click('[data-s="start"]'); await key(9); await p.click('#view-game [data-g="menu"]'); await p.click('[data-m="finish"]'); await p.waitForTimeout(250); await p.click('[data-r="back"]'); await p.waitForTimeout(300); s = await state();
     ok(`${name}: Keep playing goes back into the game`, s.hash === "#game" && s.tab === "game" && !s.sheet && s.scores[0][0] === 9, s);
   });

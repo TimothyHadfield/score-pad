@@ -5,7 +5,8 @@ Read order: this file → CLAUDE.md → direction.md → docs/adding-a-sheet.md 
 Last updated: 2026-12-15 (rules check of 12 sheets shipped; Gin Rummy and Euchre added).
 
 - Live: https://timothyhadfield.github.io/score-pad/ · Repo: https://github.com/TimothyHadfield/score-pad
-- Version stamp (Settings, bottom): **2026-12-30** (the "Score Pad" name at the top left opens the games menu). Before it: `efd5434` = 2026-12-15d (rules check = `09f1b02`).
+- 2026-12-30b (new-user test): (1) **Next on an empty box is its own Undo step** (`move(…, before)` in `js/ui.js`); before, Undo deleted the previous player's score. (2) **Each open pop-up has one history entry** (`addEntry` / `stepBack` / `onPop`), so the phone's Back closes it and the game stays; `go()` waits while an entry is stepped back. (3) Search knows other names: yahtzee, poker, cluedo, settlers (4th item in `OWN_PAGES`). Test: `node tests/ui.browser.mjs` (WebKit + Chrome).
+- Version stamp (Settings, bottom): **2026-12-30b**. Before it: 2026-12-30 (the "Score Pad" name at the top left opens the games menu). Before it: `efd5434` = 2026-12-15d (rules check = `09f1b02`).
 - **Rules check table: `docs/rules-check.md`** (one row per sheet: source link, what was compared, what changed, what is still unconfirmed). Read it before touching any sheet's scoring.
 - Not on the Hub yet (the Hub repo was off limits for this build). Suggested card is at the bottom of this file.
 
