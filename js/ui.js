@@ -99,7 +99,7 @@
   function renderSheets() {
     const view = $("#view-sheets");
     if (ui.setup) return renderSetup(view);
-    view.innerHTML = `<div class="page"><div class="page-in"><div class="row head"><h2 class="grow"><a class="brand" href="../" aria-label="All games" style="color:inherit;text-decoration:none">Score Pad</a></h2>` +
+    view.innerHTML = `<div class="page"><div class="page-in"><div class="row head"><a class="hub" href="../" aria-label="All games"><img src="icon.svg" alt=""></a><h2 class="grow"><a class="brand" href="../" aria-label="All games" style="color:inherit;text-decoration:none">Score Pad</a></h2>` +
       `<input class="txt search" type="search" id="q" placeholder="Find a sheet" aria-label="Find a sheet" value="${esc(ui.q)}" autocomplete="off"></div>` +
       `<div class="groups" id="sheet-list">${listHTML()}</div></div></div>`;
   }
@@ -375,7 +375,7 @@
     }
     const custom = d.kind === "custom";
     const canUndo = (D().undo[g.id] || []).length > 0;
-    const bar = `<div class="bar"><button class="icon-btn" data-g="back" aria-label="All sheets">${ICON.back}</button>` +
+    const bar = `<div class="bar"><a class="hub" href="../" aria-label="All games"><img src="icon.svg" alt=""></a><button class="icon-btn" data-g="back" aria-label="All sheets">${ICON.back}</button>` +
       `<div class="grow"><span class="title">${esc(d.name)}</span><span class="meta">${esc(r.meta || "")}</span></div>` +
       `<button class="help" data-g="help" aria-label="How it scores">?</button>` +
       `<button class="icon-btn" data-g="undo" aria-label="Undo" ${canUndo ? "" : "disabled"}>${ICON.undo}</button>` +
